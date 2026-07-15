@@ -28,14 +28,21 @@ class DosenController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $data = $request->except('_token');
+public function store(Request $request)
+{
+    $dosen = new Dosen();
+    $dosen->Fullname = $request->input('Fullname');
+    $dosen->NIP = $request->input('NIP');
+    $dosen->NIDN = $request->input('NIDN');
+    $dosen->Tempat_Lahir = $request->input('Tempat_Lahir');
+    $dosen->Tanggal_Lahir = $request->input('Tanggal_Lahir');
+    $dosen->Alamat = $request->input('Alamat');
+    $dosen->Pendidikan_Terakhir = $request->input('Pendidikan_Terakhir');
+    $dosen->Jurusan_id = $request->input('Jurusan_id');
+    $dosen->save();
 
-        Dosen::create($data);
-
-        return redirect()->action([DosenController::class, 'index']);
-    }
+    return redirect()->action([DosenController::class, 'index']);
+}
 
     /**
      * Display the specified resource.

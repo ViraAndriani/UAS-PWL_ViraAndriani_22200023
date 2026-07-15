@@ -38,7 +38,7 @@
             <tr>
                 <td>Alamat</td>
                 <td>:</td>
-                <td><textarea name="Alamat"></textarea></td>
+                <td><input type="text" name="Alamat"></td>
             </tr>
             <tr>
                 <td>Pendidikan Terakhir</td>

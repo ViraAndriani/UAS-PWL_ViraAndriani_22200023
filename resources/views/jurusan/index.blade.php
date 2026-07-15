@@ -26,9 +26,9 @@
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Program Studi & Kurikulum</h1>
                 <p class="text-slate-400 text-xs mt-1">Daftar Jurusan aktif bersertifikasi BAN-PT.</p>
             </div>
-            <a href="#" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-emerald-100 flex items-center space-x-2 transition-all">
-                <i class="fas fa-folder-plus"></i> <span>Buat Program Studi Baru</span>
-            </a>
+           <a href="{{ route('jurusan.create') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-emerald-100 flex items-center space-x-2 transition-all">
+    <i class="fas fa-folder-plus"></i> <span>Buat Program Studi Baru</span>
+</a>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
@@ -44,20 +44,16 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-xs">
-                        <tr class="hover:bg-slate-50/40 transition-colors">
-                            <td class="px-6 py-4 font-mono font-bold text-emerald-600 text-sm">SI-02</td>
-                            <td class="px-6 py-4 text-slate-900 font-bold text-sm">Sistem Informasi</td>
-                            <td class="px-6 py-4 text-slate-500 font-medium">S1 (Strata Satu)</td>
-                            <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 text-[10px] px-3 py-1 rounded-full font-extrabold shadow-sm border border-emerald-200">Unggul (A)</span></td>
-                            <td class="px-6 py-4 text-center space-x-1">
-                                <button class="w-7 h-7 bg-slate-50 hover:bg-emerald-50 text-slate-400 hover:text-emerald-600 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
-                                <button class="w-7 h-7 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition-colors"><i class="fas fa-trash-alt"></i></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </main>
-</body>
-</html>
+    @foreach($jurusan as $j)
+    <tr class="hover:bg-slate-50/40 transition-colors">
+        <td class="px-6 py-4 font-mono font-bold text-emerald-600 text-sm">{{ $j->Kode_Jurusan }}</td>
+        <td class="px-6 py-4 text-slate-900 font-bold text-sm">{{ $j->Nama_Jurusan }}</td>
+        <td class="px-6 py-4 text-slate-500 font-medium">S1 (Strata Satu)</td>
+        <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 text-[10px] px-3 py-1 rounded-full font-extrabold shadow-sm border border-emerald-200">Unggul (A)</span></td>
+        <td class="px-6 py-4 text-center space-x-1">
+            <button class="w-7 h-7 bg-slate-50 hover:bg-emerald-50 text-slate-400 hover:text-emerald-600 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
+            <button class="w-7 h-7 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition-colors"><i class="fas fa-trash-alt"></i></button>
+        </td>
+    </tr>
+    @endforeach
+</tbody>

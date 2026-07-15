@@ -26,9 +26,9 @@
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Manajemen Ruang & Jadwal</h1>
                 <p class="text-slate-400 text-xs mt-1">Alokasi penempatan ruangan mahasiswa dan laboratorium.</p>
             </div>
-            <a href="#" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-amber-100 flex items-center space-x-2 transition-all">
-                <i class="fas fa-calendar-plus"></i> <span>Plotting Jadwal Baru</span>
-            </a>
+            <a href="{{ route('kelas.create') }}" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-amber-100 flex items-center space-x-2 transition-all">
+    <i class="fas fa-calendar-plus"></i> <span>Plotting Jadwal Baru</span>
+</a>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
@@ -44,17 +44,19 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-xs">
-                        <tr class="hover:bg-slate-50/40 transition-colors">
-                            <td class="px-6 py-4 font-bold text-slate-900 text-sm">IK-3A-PWL</td>
-                            <td class="px-6 py-4 text-slate-700 font-semibold text-sm">Pemrograman Web Lanjut</td>
-                            <td class="px-6 py-4 text-slate-500"><span class="text-amber-600 font-bold">Senin</span>, 08:00 - 10:30 WIB</td>
-                            <td class="px-6 py-4"><span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded font-mono font-bold">Lab Sentral Lt.3</span></td>
-                            <td class="px-6 py-4 text-center space-x-1">
-                                <button class="w-7 h-7 bg-slate-50 hover:bg-amber-50 text-slate-400 hover:text-amber-600 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
-                                <button class="w-7 h-7 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition-colors"><i class="fas fa-trash-alt"></i></button>
-                            </td>
-                        </tr>
-                    </tbody>
+    @foreach($kelas as $k)
+    <tr class="hover:bg-slate-50/40 transition-colors">
+        <td class="px-6 py-4 font-bold text-slate-900 text-sm">{{ $k->Kode_Jurusan }}</td>
+        <td class="px-6 py-4 text-slate-700 font-semibold text-sm">{{ $k->Nama_Jurusan }}</td>
+        <td class="px-6 py-4 text-slate-500"><span class="text-amber-600 font-bold">Senin</span>, 08:00 - 10:30 WIB</td>
+        <td class="px-6 py-4"><span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded font-mono font-bold">Lab Sentral Lt.3</span></td>
+        <td class="px-6 py-4 text-center space-x-1">
+            <button class="w-7 h-7 bg-slate-50 hover:bg-amber-50 text-slate-400 hover:text-amber-600 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
+            <button class="w-7 h-7 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-lg transition-colors"><i class="fas fa-trash-alt"></i></button>
+        </td>
+    </tr>
+    @endforeach
+</tbody>
                 </table>
             </div>
         </div>

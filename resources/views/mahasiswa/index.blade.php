@@ -26,7 +26,7 @@
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Data Induk Mahasiswa</h1>
                 <p class="text-slate-400 text-xs mt-1">Daftar administrasi mahasiswa aktif universitas.</p>
             </div>
-            <a href="#" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-100 flex items-center space-x-2 transition-all">
+            <a href="{{ action([App\Http\Controllers\MahasiswaController::class, 'create']) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-100 flex items-center space-x-2 transition-all">
                 <i class="fas fa-user-plus"></i> <span>Tambah Mahasiswa</span>
             </a>
         </div>
@@ -37,26 +37,15 @@
                     <tr class="bg-slate-50/70 text-slate-400 font-bold text-[11px] uppercase tracking-wider border-b border-slate-100">
                         <th class="px-6 py-4">Nama Mahasiswa</th>
                         <th class="px-6 py-4">NIM</th>
-                        <th class="px-6 py-4">Program Studi</th>
+                        <th class="px-6 py-4">Tempat Lahir</th>
                         <th class="px-6 py-4 text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
-                    <tr class="hover:bg-slate-50/40 transition-colors">
-                        <td class="px-6 py-4 font-bold text-slate-900">Vira Andriani</td>
-                        <td class="px-6 py-4 text-slate-500 font-mono">220401053</td>
-                        <td class="px-6 py-4 text-slate-600">Sistem Informasi</td>
-                        <td class="px-6 py-4 text-center space-x-1">
-                            <button class="px-2.5 py-1.5 bg-slate-100 text-slate-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><i class="fas fa-edit mr-1"></i> Edit</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
-
-    <footer class="w-full bg-white border-t border-slate-100 py-5 text-center text-[11px] text-slate-400 shadow-inner">
-        <p>&copy; 2026 <span class="font-semibold text-slate-600">SIAKAD Vira Andriani</span>.</p>
-    </footer>
-</body>
-</html>
+                    @forelse ($mahasiswa as$m)
+                        <tr class="hover:bg-slate-50/40 transition-colors">
+                            <td class="px-6 py-4 font-bold text-slate-900">{{ $m->Fullname }}</td>
+                            <td class="px-6 py-4 text-slate-500 font-mono">{{ $m->NIM }}</td>
+                            <td class="px-6 py-4 text-slate-600">{{ $m->Tempat_Lahir }}</td>
+                            <td class="px-6 py-4 text-center space-x-1">
+                                <a href="{{ route('mahasiswa.edit', $m->NIM) }}" class="inline-block px-2.5

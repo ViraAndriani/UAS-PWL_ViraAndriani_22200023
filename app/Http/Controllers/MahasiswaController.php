@@ -32,6 +32,17 @@ class MahasiswaController extends Controller
     {
         $data = $request->except('_token');
 
+        // Jaring pengaman otomatis untuk mengecilkan huruf teks inputan form
+        if (isset($data['jenis_kelamin'])) {
+            $data['jenis_kelamin'] = strtolower($data['jenis_kelamin']);
+        }
+        if (isset($data['status'])) {
+            $data['status'] = strtolower($data['status']);
+        }
+        if (isset($data['agama'])) {
+            $data['agama'] = strtolower($data['agama']);
+        }
+
         Mahasiswa::create($data);
 
         return redirect()->action([MahasiswaController::class, 'index']);
@@ -42,7 +53,8 @@ class MahasiswaController extends Controller
      */
     public function show($id)
     {
-        return Mahasiswa::find($id);
+        // PERBAIKAN: Mencari berdasarkan kolom NIM, bukan id bawaan
+        return Mahasiswa::where('NIM', $id)->first();
     }
 
     /**
@@ -50,8 +62,9 @@ class MahasiswaController extends Controller
      */
     public function edit($id)
     {
+        // PERBAIKAN: Mengambil data mahasiswa menggunakan klausa where NIM
         return view('mahasiswa.edit', [
-            'mahasiswa' => Mahasiswa::find($id)
+            'mahasiswa' => Mahasiswa::where('NIM', $id)->first()
         ]);
     }
 
@@ -62,7 +75,19 @@ class MahasiswaController extends Controller
     {
         $data = $request->except('_token', 'id', '_method');
 
-        Mahasiswa::find($id)->update($data);
+        // Jaring pengaman otomatis saat melakukan edit/update data
+        if (isset($data['jenis_kelamin'])) {
+            $data['jenis_kelamin'] = strtolower($data['jenis_kelamin']);
+        }
+        if (isset($data['status'])) {
+            $data['status'] = strtolower($data['status']);
+        }
+        if (isset($data['agama'])) {
+            $data['agama'] = strtolower($data['agama']);
+        }
+
+        // PERBAIKAN: Melakukan update data berdasarkan NIM
+        Mahasiswa::where('NIM', $id)->update($data);
 
         return redirect()->action([MahasiswaController::class, 'index']);
     }
@@ -72,7 +97,8 @@ class MahasiswaController extends Controller
      */
     public function destroy($id)
     {
-        Mahasiswa::find($id)->delete();
+        // PERBAIKAN: Menghapus data berdasarkan NIM
+        Mahasiswa::where('NIM', $id)->delete();
 
         return redirect()->action([MahasiswaController::class, 'index']);
     }    

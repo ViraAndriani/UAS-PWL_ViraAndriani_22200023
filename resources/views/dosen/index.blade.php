@@ -42,15 +42,19 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
-                    <tr class="hover:bg-slate-50/40 transition-colors">
-                        <td class="px-6 py-4 font-bold text-slate-900">Dr. Ahmad Hidayat, M.T.</td>
-                        <td class="px-6 py-4 text-slate-500 font-mono">0412088501</td>
-                        <td class="px-6 py-4 text-slate-600">Pemrograman Web Lanjut</td>
-                        <td class="px-6 py-4 text-center space-x-1">
-                            <button class="px-2.5 py-1.5 bg-slate-100 text-slate-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition-colors"><i class="fas fa-edit mr-1"></i> Edit</button>
-                        </td>
-                    </tr>
-                </tbody>
+    @foreach($dosen as $d)
+    <tr class="hover:bg-slate-50/40 transition-colors">
+        <td class="px-6 py-4 font-bold text-slate-900">{{ $d->Fullname }}</td>
+        <td class="px-6 py-4 text-slate-500 font-mono">{{ $d->NIDN }}</td>
+        <td class="px-6 py-4 text-slate-600">{{ $d->Pendidikan_Terakhir }}</td>
+        <td class="px-6 py-4 text-center">
+            <button class="px-2.5 py-1.5 bg-slate-100 text-slate-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+                <i class="fas fa-edit mr-1"></i> Edit
+            </button>
+        </td>
+    </tr>
+    @endforeach
+</tbody>
             </table>
         </div>
     </main>

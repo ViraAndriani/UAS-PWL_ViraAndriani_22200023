@@ -6,8 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Kelas extends Model
 {
+    // Menentukan nama tabel yang digunakan di database
     protected $table = 'table_kelas';
 
+    // Kolom-kolom yang diizinkan untuk diisi (Mass Assignment)
     protected $fillable = [
         'kode_kelas',
         'kode_mata_kuliah',
@@ -21,17 +23,24 @@ class Kelas extends Model
         'semester'
     ];
 
+    /**
+     * Daftar Hari yang Valid untuk Database
+     * Menggunakan huruf kecil semua agar sesuai dengan CHECK constraint SQLite
+     */
     public static function ListHari(){
         return [
-            'Senin',
-            'Selasa',
-            'Rabu',
-            'Kamis',
-            'Jumat',
-            'Sabtu'
+            'senin',
+            'selasa',
+            'rabu',
+            'kamis',
+            'jumat',
+            'sabtu'
         ];
     }
 
+    /**
+     * Daftar Jam yang Valid untuk Database
+     */
     public static function ListJam(){
         return [
             '08:00 - 09:40',
@@ -42,10 +51,16 @@ class Kelas extends Model
         ];
     }
     
+    /**
+     * Relasi ke Model MataKuliah
+     */
     public function mataKuliah() {
         return $this->belongsTo(MataKuliah::class, 'kode_mata_kuliah');
     }
 
+    /**
+     * Relasi ke Model Dosen
+     */
     public function dosen() {
         return $this->belongsTo(Dosen::class, 'kode_dosen');
     }

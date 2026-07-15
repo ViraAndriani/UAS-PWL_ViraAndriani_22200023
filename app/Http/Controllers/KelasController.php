@@ -38,10 +38,13 @@ class KelasController extends Controller
      */
     public function store(Request $request)
     {
+        // Mengambil data murni yang dikirim dari form create
         $data = $request->except('_token');
 
+        // Menyimpan data ke dalam table_kelas
         Kelas::create($data);
 
+        // Setelah sukses, langsung diarahkan kembali ke halaman index kelas
         return redirect()->action([KelasController::class, 'index']);
     }
 
@@ -58,6 +61,7 @@ class KelasController extends Controller
      */
     public function destroy($id)
     {
+        // Menghapus data kelas berdasarkan ID
         Kelas::find($id)->delete();
 
         return redirect()->action([KelasController::class, 'index']);

@@ -2,25 +2,24 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Dosen extends Model
 {
-       protected $table = 'table_dosen';
+    use HasFactory;
 
-       protected $fillable = [
-              'Fullname',
-              'NIP',
-              'NIDN',
-              'Pendidikan_Terakhir',
-              'Jurusan_id',
-              'Tempat_Lahir',
-              'Tanggal_Lahir',
-              'Alamat'
-       // proyek vira
-       ];
+    protected $table = 'table_dosen'; 
 
-       public function kelas() {
-              return $this->hasMany(Kelas::class, 'id', 'kode_dosen');
-       }
+    // Kode di bawah ini yang mengizinkan semua data dari form masuk ke database
+    protected $fillable = [
+        'Fullname', 
+        'NIP', 
+        'NIDN', 
+        'Tempat_Lahir', 
+        'Tanggal_Lahir', 
+        'Alamat', 
+        'Pendidikan_Terakhir', 
+        'Jurusan_id'
+    ];
 }
